@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Counseling Brain &middot; 臨床心理與心理治療文獻日報 &middot; 2026年12月4日</title>
+<meta name="description" content="2026年12月4日 臨床心理與心理治療文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #eef3f8; --surface: #f8faff; --line: #c8d6e5; --text: #1a2a3a; --muted: #5a7089; --accent: #2b6cb0; --accent-soft: #d0e2f2; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #f0f5ff 0, var(--bg) 55%, #dce6f0 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(43,108,176,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(43,108,176,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(26,42,58,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(26,42,58,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(26,42,58,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #f0f5ff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #2d7a4f; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(45,122,79,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,112,137,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(248,250,255,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #f0f5ff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(43,108,176,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #5a9fd4); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Counseling Brain &middot; 臨床心理與心理治療文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月4日</span>
+        <span class="badge badge-count">📊 20 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">2026年文獻整體呈現出對 AI 輔助治療、任務共享(Task-sharing)以解決心理健康照護缺口、以及情境效應(如文化、性別、人口統計變項)對治療效果影響的日益重視。特別是 GenAI 在精神健康介入中的應用正成為熱門話題，但其有效性與安全性仍需更嚴謹的實證研究；同時，關於創傷、人格障礙及多重共病的複雜性研究也持續深入。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Psychiatric Comorbidity Architecture Among Public Secondary School Students in Lagos, Nigeria: Latent Class and Network Analyses.</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; Psychiatric Comorbidity Architecture Among Public Secondary School Students in Lagos, Nigeria: Latent Class and Network Analyses.</p>
+          <p>在拉各斯尼日利亞公立中學生中識別出四種不同的心理病理共病類別，發現「複雜共病」類別佔所有障礙負擔的 23.7%，且抑鬱症在網絡分析中作為關鍵橋樞節點，這項研究為亞非地區青少年心理健康的分層治癗提供了科學依據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">拉各斯尼日利亞公立中學生（平均年齡 15.6 歲）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">未涉及特定介入，為流行病學研究</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">四種共病類別間比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">識別出四種共病潛類別（低症狀、內向佔 dominant、外向佔 dominant、複雜共病）以及橋樞節點</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">創傷治療</span><span class="tag">PTSD</span><span class="tag">憂鬱症</span><span class="tag">焦慮症</span><span class="tag">共病</span><span class="tag">網路分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43128078/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🌍</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>From evidence to systems: A roadmap for scaling evidence-based psychological interventions via task-sharing across global contexts.</h3>
+          <p class="journal-source">Clinical psychology review &middot; From evidence to systems: A roadmap for scaling evidence-based psychological interventions via task-sharing across global contexts.</p>
+          <p>提出了一個利用任務共享擴展心理治療的系統性藍圖，強調在擴展過程中需考慮政治、經濟、健康體系以及數位科技的因素，為全球心理健康資源分配提供政策導向。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">全球常見心理健康條件患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">任務共享模式（訓練非專業提供者）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統精神健康服務模式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">識別出八個影響擴展成功的關鍵因素</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">任務共享</span><span class="tag">健康體系</span><span class="tag">實證治療</span><span class="tag">政策規劃</span><span class="tag">全球心理健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43063852/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">👥</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Safeguarding Common Factors in Psychotherapy: A Team-Based Approach, Illustrating Principles From the Guideline-Informed Treatment for Personality Disorders.</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; Safeguarding Common Factors in Psychotherapy: A Team-Based Approach, Illustrating Principles From the Guideline-Informed Treatment for Personality Disorders.</p>
+          <p>闡述了「指導方針知識治療」(GIT-PD) 框架在人格障礙治療中的應用，透過團隊協作協助治療師識別並化解人際互動模式中的治療僵局，成功維護了同態療癒因子，特別是情緒投入、破裂修復及自我反思。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">嚴重人格功能受損患者（個案示例：23歲女性 Rose）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GIT-PD 框架與團隊監督</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統個體治療模式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">恢復治療師的反思態度，修復治療聯盟，創造續治條件</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">人格障礙</span><span class="tag">同態因子</span><span class="tag">團隊治療</span><span class="tag">破裂修復</span><span class="tag">情緒投入</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43127966/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🤖</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Randomized controlled trials evaluating generative artificial intelligence-enabled mental health interventions among samples with clinically significant baseline symptoms: a systematic review and narrative synthesis.</h3>
+          <p class="journal-source">Clinical psychology review &middot; Randomized controlled trials evaluating generative artificial intelligence-enabled mental health interventions among samples with clinically significant baseline symptoms: a systematic review and narrative synthesis.</p>
+          <p>系統性回顧了 10 個 GenAI 介入的 RCTs，發現相比非活動對照組可能有改善症狀的跡象，但相較於活動對照組證據有限，且通用型聊天機器人的效果不一；方法學限制（如自報結果、缺乏對照）顯著降低信心，需要更嚴謹的試驗。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">平均在基線時有臨床顯著症狀的樣本</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">臨界自訂的 GenAI 系統（聊天機器人）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">等待名單或活動對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">症狀變化（自報）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">GenAI</span><span class="tag">聊天機器人</span><span class="tag">CBT</span><span class="tag">RCT</span><span class="tag">系統性回顧</span><span class="tag">精神健康技術</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43067149/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🧘‍♀️</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>The Impact of Mindfulness as a Session-Introduction on Symptoms and Alliance in Individual Cognitive-Behavioral Therapy With Children and Adolescents: A Randomized Controlled Trial.</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; The Impact of Mindfulness as a Session-Introduction on Symptoms and Alliance in Individual Cognitive-Behavioral Therapy With Children and Adolescents: A Randomized Controlled Trial.</p>
+          <p>測試了正念作為 CBT 兒童及青少年治療開場指導的效果，發現正念介入（IG-M）相對無介入對照組（CG）在症狀與治療聯盟方面有顯著改善，但並未優於認知寬鬆對照組（CG-R），顯示正念可作為一種生態策略提升情緒與聯盟，但需控制混變項。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">11-19 歲診斷有憂鬱症、焦慮症或過動症的青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">治療開場正念指導</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">認知寬鬆指導或無標準開場</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">症狀減少與治療聯盟提升</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">正念</span><span class="tag">CBT</span><span class="tag">兒童青少年</span><span class="tag">治療聯盟</span><span class="tag">隨機對照試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42667691/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🛡️</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Childhood maltreatment and defenses: A meta-analytic review.</h3>
+          <p class="journal-source">Clinical psychology review &middot; Childhood maltreatment and defenses: A meta-analytic review.</p>
+          <p>發現兒童期虐待與整體防衛功能呈負相關，且與幼稚防衛顯著正相關，成熟防衛關聯不顯著，支持心理動力學模型中虐待導致防衛組織向不適應模式轉移的觀點。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">童年期遭受虐待的個體</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">未涉及特定介入，為回顧性分析</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同類別防衛功能比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">兒童虐待與防衛功能（整體、幼稚、神經質、成熟）之間的相關係數</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">童年創傷</span><span class="tag">防衛機制</span><span class="tag">meta分析</span><span class="tag">心理動力</span><span class="tag">情緒調適</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42987632/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">💬</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>The Role of Online Support Groups in the Management of Trichotillomania Symptoms.</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; The Role of Online Support Groups in the Management of Trichotillomania Symptoms.</p>
+          <p>質性研究探討了脫髮症患者使用線上支援群組的經驗，發現線上群組提供了便利性、減少污名化的機會，大多數患者持正面看法，雖少數報告因觸發因素惡化症狀，但整體作為症狀管理的輔助工具具有潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">脫髮症患者（N=20）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">線上支援群組</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統面對面支援或獨自管理</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">症狀管理體驗與態度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">脫髮症</span><span class="tag">支援群組</span><span class="tag">質性研究</span><span class="tag">污名化</span><span class="tag">輔助治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42622530/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">⚠️</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>The Link Between Opioid Misuse and Suicidal Ideation Is Strongest Among Sexual Minorities.</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; The Link Between Opioid Misuse and Suicidal Ideation Is Strongest Among Sexual Minorities.</p>
+          <p>分析 2021 年藥物濫用與心理健康調查數據，發現雙性戀者在阿片類藥物濫用與自殺意念方面風險最高，隨後是同性戀者，與 heterosexual 相比，性少數群體的關聯強度顯著較高，提示臨床工作者在評估時需關注性少數群體的特定風險。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">美國性少數群體（雙性戀、同性戀、heterosexual）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">未涉及特定介入，為流行病學分析</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同性別群體間比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">阿片類藥物濫用與自殺意念之間的相關強度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">LGBTQ</span><span class="tag">阿片類藥物濫用</span><span class="tag">性少數群體</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42632098/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Psychiatric Comorbidity Architecture Among Public Secondary School Students in Lagos, Nigeria: Latent Class and Network Analyses.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>在拉各斯尼日利亞公立中學生中識別出四種不同的心理病理共病類別，發現「複雜共病」類別佔所有障礙負擔的 23.7%，且抑鬱症在網絡分析中作為關鍵橋樞節點。</p>
+          <div class="card-footer">
+            <span class="tag">創傷治療</span><span class="tag">PTSD</span><span class="tag">憂鬱症</span><span class="tag">焦慮症</span><span class="tag">共病</span><span class="tag">網路分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43128078/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👥</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Safeguarding Common Factors in Psychotherapy: A Team-Based Approach, Illustrating Principles From the Guideline-Informed Treatment for Personality Disorders.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>闡述了「指導方針知識治療」(GIT-PD) 框架在人格障礙治療中的應用，透過團隊協作協助治療師識別並化解人際互動模式中的治療僵局，成功維護了同態療癒因子。</p>
+          <div class="card-footer">
+            <span class="tag">人格障礙</span><span class="tag">同態因子</span><span class="tag">團隊治療</span><span class="tag">破裂修復</span><span class="tag">情緒投入</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43127966/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌍</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>From evidence to systems: A roadmap for scaling evidence-based psychological interventions via task-sharing across global contexts.</h3>
+          <p class="journal-source">Clinical psychology review</p>
+          <p>提出了一個利用任務共享擴展心理治療的系統性藍圖，強調在擴展過程中需考慮政治、經濟、健康體系以及數位科技的因素。</p>
+          <div class="card-footer">
+            <span class="tag">任務共享</span><span class="tag">健康體系</span><span class="tag">實證治療</span><span class="tag">政策規劃</span><span class="tag">全球心理健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43063852/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Randomized controlled trials evaluating generative artificial intelligence-enabled mental health interventions among samples with clinically significant baseline symptoms: a systematic review and narrative synthesis.</h3>
+          <p class="journal-source">Clinical psychology review</p>
+          <p>系統性回顧了 10 個 GenAI 介入的 RCTs，發現相比非活動對照組可能有改善症狀的跡象，但相較於活動對照組證據有限，且通用型聊天機器人的效果不一。</p>
+          <div class="card-footer">
+            <span class="tag">GenAI</span><span class="tag">聊天機器人</span><span class="tag">CBT</span><span class="tag">RCT</span><span class="tag">系統性回顧</span><span class="tag">精神健康技術</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43067149/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧘‍♀️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The Impact of Mindfulness as a Session-Introduction on Symptoms and Alliance in Individual Cognitive-Behavioral Therapy With Children and Adolescents: A Randomized Controlled Trial.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>測試了正念作為 CBT 兒童及青少年治療開場指導的效果，發現正念介入相對無介入對照組在症狀與治療聯盟方面有顯著改善。</p>
+          <div class="card-footer">
+            <span class="tag">正念</span><span class="tag">CBT</span><span class="tag">兒童青少年</span><span class="tag">治療聯盟</span><span class="tag">隨機對照試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42667691/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🛡️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Childhood maltreatment and defenses: A meta-analytic review.</h3>
+          <p class="journal-source">Clinical psychology review</p>
+          <p>發現兒童期虐待與整體防衛功能呈負相關，且與幼稚防衛顯著正相關，成熟防衛關聯不顯著。</p>
+          <div class="card-footer">
+            <span class="tag">童年創傷</span><span class="tag">防衛機制</span><span class="tag">meta分析</span><span class="tag">心理動力</span><span class="tag">情緒調適</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42987632/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The Role of Online Support Groups in the Management of Trichotillomania Symptoms.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>質性研究探討了脫髮症患者使用線上支援群組的經驗，發現線上群組提供了便利性、減少污名化的機會，大多數患者持正面看法。</p>
+          <div class="card-footer">
+            <span class="tag">脫髮症</span><span class="tag">支援群組</span><span class="tag">質性研究</span><span class="tag">污名化</span><span class="tag">輔助治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42622530/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>The Link Between Opioid Misuse and Suicidal Ideation Is Strongest Among Sexual Minorities.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>分析 2021 年藥物濫用與心理健康調查數據，發現雙性戀者在阿片類藥物濫用與自殺意念方面風險最高，隨後是同性戀者，與 heterosexual 相比，性少數群體的關聯強度顯著較高。</p>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">LGBTQ</span><span class="tag">阿片類藥物濫用</span><span class="tag">性少數群體</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42632098/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥽</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Theoretical frameworks of extended reality interventions for eating and weight disorders and beyond: A systematic umbrella review.</h3>
+          <p class="journal-source">Clinical psychology review</p>
+          <p>系統性天文回顧了 44 篇 XR 介入飲食與體重障礙的回顧文獻，組織出一套兩層級的機制分類，區分一階治療機制（行為、交叉點、認知）與二階 XR 特定調節因子（存在感、具身感、Proteus 效應）。</p>
+          <div class="card-footer">
+            <span class="tag">飲食障礙</span><span class="tag">Extended reality</span><span class="tag">機制</span><span class="tag">系統性回顧</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43008496/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤝</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Distant and Distressed: Interpersonal Problems in Anxiety and Depression.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>使用 Netherlands Study of Depression and Anxiety 數據，發現目前診斷組別相比過去診斷或無診斷組報告的普遍人際困擾與更服從式風格顯著較高，預測冷漠-服從式風格與更大的併發症與慢性病程相關。</p>
+          <div class="card-footer">
+            <span class="tag">焦慮症</span><span class="tag">憂鬱症</span><span class="tag">人際問題</span><span class="tag">慢性病程</span><span class="tag">併發症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42731108/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚖️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Weight Stigma, Body Trust, and Suicide Ideation Among Adolescents: A Longitudinal Study.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>測試了體重污名對青少年初 suicidal ideation 的影響，發現體重污名與自殺意念有獨立關聯，體信任在其中起調節作用，但跨時間顯著預測較弱。</p>
+          <div class="card-footer">
+            <span class="tag">體重污名</span><span class="tag">體信任</span><span class="tag">青少年</span><span class="tag">自殺意念</span><span class="tag">縱向研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42700472/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔗</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Connected to Others and Kind to Self: Social Connection and Self-Affiliation Change in Open-Ended Psychotherapy.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>在 370 位開放式治療門診病人中，發現治療過程中社交連結在長期關注下顯著成長，特別是非家庭支持，而治療後社交連結的改善預測自我歸屬的改善，進而預測下一階段社交連結改善。</p>
+          <div class="card-footer">
+            <span class="tag">社交連結</span><span class="tag">自我歸屬</span><span class="tag">開放式治療</span><span class="tag">長程追蹤</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42695247/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">創傷治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">CBT</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:75%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">任務共享</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">正念</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">LGBTQ</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">自殺防治</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">人格障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">共病</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">飲食障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Extended reality</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">支援群組</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">阿片類</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">體重污名</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社交連結</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">心理治療</span><span class="keyword">臨床研究</span><span class="keyword">元認知</span><span class="keyword">GenAI</span><span class="keyword">任務共享</span><span class="keyword">創傷</span><span class="keyword">人格障礙</span><span class="keyword">共病</span><span class="keyword">正念</span><span class="keyword">兒童青少年</span><span class="keyword">LGBTQ</span><span class="keyword">自殺防治</span><span class="keyword">身體形象</span><span class="keyword">支援群組</span><span class="keyword">阿片類</span></div></div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-super-vl-120b-a12b</span>
+    <span><a href="https://www.leepsyclinic.com/" target="_blank">🏥 李政洋身心診所首頁</a> &middot; <a href="https://github.com/u8901006/counseling-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
