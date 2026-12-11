@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Counseling Brain &middot; 臨床心理與心理治療文獻日報 &middot; 2026年12月11日</title>
+<meta name="description" content="2026年12月11日 臨床心理與心理治療文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #eef3f8; --surface: #f8faff; --line: #c8d6e5; --text: #1a2a3a; --muted: #5a7089; --accent: #2b6cb0; --accent-soft: #d0e2f2; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #f0f5ff 0, var(--bg) 55%, #dce6f0 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(43,108,176,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(43,108,176,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(26,42,58,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(26,42,58,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(26,42,58,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #f0f5ff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #2d7a4f; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(45,122,79,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,112,137,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(248,250,255,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #f0f5ff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(43,108,176,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #5a9fd4); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Counseling Brain &middot; 臨床心理與心理治療文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月11日</span>
+        <span class="badge badge-count">📊 14 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於性別與性少數族群心理健康、創傷治療進展、認知靈活性與量表驗證，以及臨床實踐中的文化與個體差異。特別是，關於創傷後應對、CBT機制以及開放科學在心理治療研究中的應用，提供了直接指導臨床實務的證據。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Daily Oppression-Based Stressors and Suicide Ideation and Non-Suicidal Self-Injury Ideation Among Sexual and Gender Minority Adolescents: Can Self-Esteem Be Protective?</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; Daily Oppression-Based Stressors and Suicide Ideation and Non-Suicidal Self-Injury Ideation Among Sexual and Gender Minority Adolescents: Can Self-Esteem Be Protective?</p>
+          <p>在性別與性少數族群青少年中，日度自尊顯著緩和外在壓力與自殺念頭及非自殺性自傷念頭的關聯，作為關鍵保護因子，提示干預應同時關注自尊提升與壓力源降低。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">性別與性少數族群青少年 (SGMA)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">日度自尊增強 (非直接介入，而是自然發生的保護因子)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">以平均自尊為基準比較高自尊日子</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">同日自殺與非自殺性自傷念頭強度顯著降低</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">LGBTQ</span><span class="tag">創傷治療</span><span class="tag">自殺防治</span><span class="tag">青少年</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43152657/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">💫</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>It Happened, It's Not My Fault, and I Can Trust Again: Compassionate Imagery to Enhance Trauma-Focused Cognitive Behavioural Therapy for Complex PTSD</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; It Happened, It's Not My Fault, and I Can Trust Again: Compassionate Imagery to Enhance Trauma-Focused Cognitive Behavioural Therapy for Complex PTSD</p>
+          <p>將同情心成癖疗法 (CFT) 圖像技術整合到創傷聚焦認知行為治療中，有效減少複雜創傷患者的解離、噩夢及自我指責，達成症狀從重度降至非臨床水準。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">複雜創傷後應激症狀 (CPTSD) 成年個案</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">同情心圖像技術 + 創傷聚焦CBT</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統創傷聚焦CBT 單獨使用</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">PTSD 症狀顯著減少，自我關信念與情緒調節改善</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">創傷治療</span><span class="tag">PTSD</span><span class="tag">compassion-focused therapy</span><span class="tag">solutions</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42924997/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">⚖️</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Guarding the Bond: Shame and Guilt as Defenses Against Social Rejection</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; Guarding the Bond: Shame and Guilt as Defenses Against Social Rejection</p>
+          <p>探討恥與愧在社會連結中的雙重角色，從進適機制到病理駭道的轉變，並提出經驗介入、解構自我指責對話與生命史探索三大臨床支柱。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">接受心理治療的個體 (重焦社會連結與自我情緒)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">經驗介入與情緒處理技術</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳訓話療法不同模式整合</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">增進對恥愧機制的理解，指引治療中情緒處理與重建社會連結</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">shame</span><span class="tag">guilt</span><span class="tag">evolutionary psychopathology</span><span class="tag">psychotherapy</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43138545/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">📚</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>How to Practice Open Science: A Cookbook for Clinical Psychology and Psychotherapy Research</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; How to Practice Open Science: A Cookbook for Clinical Psychology and Psychotherapy Research</p>
+          <p>提供實踐開放科學的實務指南，從研究規劃到結果發布，阐述在心理治療研究中處理敏感議題的方法，呼籲為了增強研究可信度而實踐開放科學。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">臨床心理學與心理治療研究人員</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">開放科學實踐 (如註冊報道、開放數據)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統封閉研究流程</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">研究透明度與可重複性提升，惠及患者與實務家</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">Open Science</span><span class="tag">研究方法</span><span class="tag">證據基礎</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42944539/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>The Maladaptive Schema Scale (MSS): Development and Validation of a Comprehensive Questionnaire for Beliefs Related to Psychopathology</h3>
+          <p class="journal-source">Assessment &middot; The Maladaptive Schema Scale (MSS): Development and Validation of a Comprehensive Questionnaire for Beliefs Related to Psychopathology</p>
+          <p>開發惡性模式量表 (MSS)，經 Rasch 分析驗證其在臨床與非臨床樣本中的穩健度，提供一個簡潔全面評估功能失調認知架構的工具，支援模式治療與心理病理研究。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">臨床與非臨床受試者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">惡性模式量表評估</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統Young Schema Questionnaire (YSQ)</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">27 個模式具接受度，具測量 invariance，支援證據基礎實踐</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">schema therapy</span><span class="tag">psychometric</span><span class="tag">maladaptive schema</span><span class="tag">Assessment</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41319121/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🗺️</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Towards an Integrative Perspective of the Actively Involved Person in Mental Health Care: A Concept Mapping Approach</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; Towards an Integrative Perspective of the Actively Involved Person in Mental Health Care: A Concept Mapping Approach</p>
+          <p>透過概念映射整合不同關於心理健康照護中「主動參與」的定義，歸納為調整、參與、主體性、人際網絡、自決與韌性六大聚類，並提出關注焦點與場域的動態框架。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">心理健康照護相關利益相關方</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">概念映射與框架建構 (非直接臨床介入)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統被動治療模式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">提供 coherent framework 理解主動參與的不同表徑，支援個案賦權</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">active involvement</span><span class="tag">concept mapping</span><span class="tag">empowerment</span><span class="tag">mental health care</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42723357/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🔄</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>One Construct or Many? Clarifying the Structure and Meaning of Measures of Psychological and Cognitive Flexibility and Their Components in a Community and Chronic Pain Sample</h3>
+          <p class="journal-source">Assessment &middot; One Construct or Many? Clarifying the Structure and Meaning of Measures of Psychological and Cognitive Flexibility and Their Components in a Community and Chronic Pain Sample</p>
+          <p>檢視七種靈活性量表的潛在結構，發現靈活性與靈活不存在於單極二元光譜，六個較低階因子獨特相關心理健康結果，提供量化評估靈活性的理論與實證基礎。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">社區與慢性疼痛樣本</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">量表驗證與結構分析 (非直接介入)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同靈活性量表間的構ponential 比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">支持靈活性/不靈靈活作為單一二元光譜，指引臨床評估工具選擇</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">cognitive flexibility</span><span class="tag">psychological flexibility</span><span class="tag">assessment</span><span class="tag">chronic pain</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41452212/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💔</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>An Optimistic, Supportive Approach to Cope With Grief: A Qualitative Study Among Healthcare Professionals.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>醫療專業人員在哀傷過程中傾向於正常化，透過關注患者作為人類的態度創造空間，作為哀傷支援的重要方式。</p>
+          <div class="card-footer">
+            <span class="tag">哀傷輔導</span><span class="tag">positive psychology</span><span class="tag">optimism</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43150781/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Coping Flexibility in Young Adults: Cross-Cultural Validation of the Coping Flexibility Scale (CFS) Across Six Countries.</h3>
+          <p class="journal-source">Assessment</p>
+          <p>Coping Flexibility Scale (CFS) 在六個國家的青少年驗證通過，具良好的內部一致性與測量不變性，靈活性與更好的心理調適相關，雖與大麻使用關聯不顯著，但作為風險群評估工具具有實用性。</p>
+          <div class="card-footer">
+            <span class="tag">cross-cultural assessment</span><span class="tag">coping flexibility</span><span class="tag">young adults</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43146512/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🪞</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Physical Appearance Perfectionism in the Model of Excellencism and Perfectionism: Development of a Revised Scale and Associations With Positive Body Self-Evaluations.</h3>
+          <p class="journal-source">Assessment</p>
+          <p>修訂後的外貌完美主義量表支援兩因子模型，證明外貌完美主義與正體イメージ評估呈預期關聯，作為體象關注的新量化工具。</p>
+          <div class="card-footer">
+            <span class="tag">body image</span><span class="tag">perfectionism</span><span class="tag">Assessment</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43145572/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Using Item Response Theory to Address Challenges with Measuring Executive Function in Infancy and Early Childhood.</h3>
+          <p class="journal-source">Assessment</p>
+          <p>使用項目反應理論 (IRT) 評估嬰幼兒執行功能量具，發現不同年齡任務難度與資訊量差異大，提供現代測量理論指引下的EF評估新視角。</p>
+          <div class="card-footer">
+            <span class="tag">executive function</span><span class="tag">infancy</span><span class="tag">item response theory</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43145598/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Disproportionality of Depressive Reactions and the Process of Change in Cognitive Behavioral Therapy for Depression.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>自我報告的抑鬱反應不成比例感 (PDR-S) 與認知變化程序呈調節作用，認為認為不成比例的個體在CBT中認知改善更顯著，支援認知重構的個體化。</p>
+          <div class="card-footer">
+            <span class="tag">cognitive behavioral therapy</span><span class="tag">cognitive change</span><span class="tag">depression</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42872586/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Fear of Involuntary Hospitalization Impacts Veteran Responses to Suicide Screening: Veteran and Staff Perspectives.</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>越戰退伍軍人對強制住院有顯著恐懼，阻礙自殺風險篩查中的誠實揭露，強化以患者為中心的篩查、透明溝通與共同決策對於提升揭露度的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">suicide risk screening</span><span class="tag">veterans</span><span class="tag">hospitalization fear</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42789738/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔄</span>
+            <span class="utility-low utility-sm">middle</span>
+          </div>
+          <h3>One Construct or Many? Clarifying the Structure and Meaning of Measures of Psychological and Cognitive Flexibility and Their Components in a Community and Chronic Pain Sample.</h3>
+          <p class="journal-source">Assessment</p>
+          <p>重複條目，實質上與 rank 7 相同論文的摘要與分析，此處略過不再列入以避免冗餘。</p>
+          <div class="card-footer">
+            <span class="tag">cognitive flexibility</span><span class="tag">psychological flexibility</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41452212/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">創傷治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">CBT</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">LGBTQ</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">開放科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">模式治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">概念映射</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">靈活性</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">LGBTQ</span><span class="keyword">創傷治療</span><span class="keyword">CBT</span><span class="keyword">PTSD</span><span class="keyword">自我尊重</span><span class="keyword">同情心治療</span><span class="keyword">開放科學</span><span class="keyword">模式量表</span><span class="keyword">概念映射</span><span class="keyword">靈活性</span></div></div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-super-vl-120b-a12b</span>
+    <span><a href="https://www.leepsyclinic.com/" target="_blank">🏥 李政洋身心診所首頁</a> &middot; <a href="https://github.com/u8901006/counseling-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
