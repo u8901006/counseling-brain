@@ -253,7 +253,7 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
                     f"{API_BASE}/chat/completions",
                     headers=headers,
                     json=payload,
-                    timeout=120,
+                    timeout=300,
                 )
                 if resp.status_code == 429:
                     wait = 60 * (attempt + 1)
@@ -292,6 +292,16 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
                     time.sleep(wait)
                     continue
                 break
+            except httpx.TimeoutException as e:
+                # Calls normally take 70-90 s, so a slow moment can hit the limit;
+                # retry the same model instead of giving up on it.
+                print(
+                    f"[WARN] {model} timed out on attempt {attempt + 1}: {e}",
+                    file=sys.stderr,
+                )
+                if attempt < 2:
+                    time.sleep(10)
+                continue
             except Exception as e:
                 print(f"[ERROR] {model} failed: {e}", file=sys.stderr)
                 break
