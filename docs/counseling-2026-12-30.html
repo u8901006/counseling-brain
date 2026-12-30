@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Counseling Brain &middot; 臨床心理與心理治療文獻日報 &middot; 2026年12月30日</title>
+<meta name="description" content="2026年12月30日 臨床心理與心理治療文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #eef3f8; --surface: #f8faff; --line: #c8d6e5; --text: #1a2a3a; --muted: #5a7089; --accent: #2b6cb0; --accent-soft: #d0e2f2; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #f0f5ff 0, var(--bg) 55%, #dce6f0 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(43,108,176,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(43,108,176,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(26,42,58,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(26,42,58,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(26,42,58,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #f0f5ff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #2d7a4f; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(45,122,79,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,112,137,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(248,250,255,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #f0f5ff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(43,108,176,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #5a9fd4); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Counseling Brain &middot; 臨床心理與心理治療文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月30日</span>
+        <span class="badge badge-count">📊 31 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於量表開發與心理評估的心理測量驗證，並涵蓋創傷治療、精神病與人格障礙等臨床議題，顯示實務導向之量表工具與文化敏感度評估為研究重點。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>以同情意象強化複雜創傷創傷聚焦認知行為治療之個案研究</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; It Happened, It's Not My Fault, and I Can Trust Again": Compassionate Imagery to Enhance Trauma-Focused Cognitive Behavioural Therapy for Complex PTSD</p>
+          <p>個案顯示將同情聚焦治療意象技術納入複雜創傷之創傷聚焦CBT，可有效降低創傷相關主觀痛苦、解離頻率及自責，使PTSD症狀從重度降至非臨床範圍。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">35歲男性，合併複雜創傷與強迫症，症狀包括解離、惡夢、回憶、過度警覺及他人信任恐懼</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">以同情聚焦治療為基礎、結合創傷聚焦認知行為治療之同情意象技術，共進行15個月介入</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無（個案說明）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">創傷記憶的主觀痛苦評分與解離頻率大幅下降，正向自我與他人信念信念程度顯著提升，PTSD症狀從重度降至非臨床範圍</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">創傷治療</span><span class="tag">PTSD</span><span class="tag">CBT</span><span class="tag">正念</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42924997/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>創傷特定物質使用應對動機量表之開發與驗證</h3>
+          <p class="journal-source">Assessment &middot; Development and Validation of the Motives for Using Substances for Trauma Coping (MUST-Cope) Questionnaire: A Novel Multidimensional Scale to Assess Trauma-Specific Substance Use Coping Motives</p>
+          <p>開發出31項MUST-Cope量表，評估創傷暴露成人因應創傷症狀而使用物質之四類應對動機（認知情感、生理、睡眠、社會），且與PTSD症狀嚴重度及物質使用嚴重度呈正相關。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">創傷暴露成人（研究1 N=326；研究2 N=261）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">MUST-Cope問卷（31項，四因子結構）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">既有物質使用應動機量表與PTSD、功能障礙、物質使用嚴重度指標</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">四因子結構獲交叉驗證，各子量表呈預期的趨同、區別及效度關聯，並與較高PTSD症狀、功能障礙及酒精/藥物使用嚴重度相關</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">創傷治療</span><span class="tag">PTSD</span><span class="tag">成癮</span><span class="tag">評估工具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41452250/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🚨</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>退伍軍人因害怕非自願住院而影響自殺篩檢回應之質性研究</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; Fear of Involuntary Hospitalization Impacts Veteran Responses to Suicide Screening: Veteran and Staff Perspectives</p>
+          <p>退伍軍人普遍將害怕非自願住院視為自殺篩檢揭露自殺念頭的障礙，強調臨床人員透過訓練、建立信任關係與透明溝通可降低恐懼並促進誠實揭露。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">90名最近接受自殺篩檢之退伍軍人與53名VHA臨床人員（初級照護、精神科、急診）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">自殺風險篩檢流程（質性訪談探討恐懼與緩解策略）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無（描述性質性研究）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">退伍軍人與員工一致指出非自願住院恐懼影響揭露意願；評估訓練、信任關係與透明溝通被視為關鍵緩解因素</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">醫療諮商</span><span class="tag">退伍軍人心理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42789738/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">👶</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>助人成人幫助兒童心理健康支持量表之開發與心理測量評估</h3>
+          <p class="journal-source">Assessment &middot; Development and Psychometric Evaluation of the Mental Health Support Scale for Adults Helping Children</p>
+          <p>開發並驗證23項MHSS-AHC量表，評估成人對5-12歲可能出現心理健康問題或危機之兒童的預期支持行為品質，顯示良好信效度。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">與5-12歲兒童生活或工作之父母、教育工作者及衛生專業人員（階段1 n=12；階段2 n=407）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">MHSS-AHC量表（兩分量：建議行動意圖與避免不建議行動意圖）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無（量表開發與驗證）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">-</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">兒童青少年</span><span class="tag">醫療諮商</span><span class="tag">評估工具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43242167/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🧩</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>基模治療在集團C型人格障礙中之有效要素：患者視角的定性研究</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; What Works in Therapy? Patients' Views on Effective Elements of Schema Therapy Versus Treatment as Usual for Cluster-C Personality Disorders</p>
+          <p>患者認為基模治療中治療關係、模式模式與意象重編等技術為促進康復的重要因素，且偏好具指導性又具同理心之治療師態度與連續照護。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">30位參與多中心隨機對照試驗、比較個別基模治療、團體基模治療與專業常規治療之集團C型人格障礙患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">個別基模治療（IST）與團體基模治療（GST）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">專業常規治療（sTAU）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">患者認為治療關係、具體基模技術（模式模式、意象重編）、指導性共情態度與照護連續性為重要康復因素；團體形式提供獨特學習與支持，但許多患者偏好額外個別會談</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">基模治療</span><span class="tag">人格障礙</span><span class="tag">心理治療過程</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42742250/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🗣️</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>針對兵器症狀之心理治療臨床人員評估與介入現況調查</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; Clinicians' Perceptions of Assessment and Psychological Intervention for Psychosis With Co-Occurring Obsessive-Compulsive Symptoms</p>
+          <p>英國136名臨床人員調查顯示，對精神病合併強迫症狀者，主要依賴非正式評估，CBT為最常用介入，但執業者信心中等，且培訓不足與參與困難為主要障礙。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">136名英國與精神病及強迫症狀患者合作之臨床人員</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">精神病合併強迫症狀之評估與心理介入（CBTp、CBT、CBT加曝曝與反應預防）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無（橫斷面調查）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">-</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">強迫症</span><span class="tag">CBT</span><span class="tag">評估工具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43229764/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">♟️</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>下棋探索情感與意圖：社交焦慮自閉症青少年心理化治療之臨床案例</h3>
+          <p class="journal-source">Journal of clinical psychology &middot; Between Moves: Using Chess to Explore Feelings and Intentions With a Socially Anxious Autistic Adolescent</p>
+          <p>以青少年特殊興趣「國際象棋」作為共同焦點調整心理化治療，降低人際壓力並提供具體練習心智化之機會，個案顯示自我與他人心理狀態描述能力有所改善。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">17歲女性，自閉症、嚴重社交焦慮、長期缺課、社交退縮及自傷發作</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">調整後之心理化治療（MBT），以國際象棋作為共同焦點，共22次會談</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無（臨床案例說明）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">-</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">自閉症</span><span class="tag">兒童青少年</span><span class="tag">心理動力</span><span class="tag">遊戲治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43229789/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💻</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>網路攻擊與反社會人格特質之名義網絡繪圖：人格評估之洞見</h3>
+          <p class="journal-source">Assessment</p>
+          <p>研究顯示網路攻擊與反社會人格特質高度重疊，支持將網路攻擊視為數位情境下之反社會人格表現，可為人格導向之干預提供參考。</p>
+          <div class="card-footer">
+            <span class="tag">人格障礙</span><span class="tag">評估工具</span><span class="tag">攻擊行為</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43251540/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🗣️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>精神分裂症患者談論診斷與價值之語言差異：精神分裂症口述歷史計畫發現</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>使用LIWC分析發現，精神分裂症敘事者在談論診斷與價值時皆常使用負面情緒詞，並將症狀管理視為有意義參與之障礙。</p>
+          <div class="card-footer">
+            <span class="tag">精神病</span><span class="tag">敘事治療</span><span class="tag">評估工具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43244845/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📝</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>成人核心情感需求量表之心理測量評估</h3>
+          <p class="journal-source">Assessment</p>
+          <p>開發成人核心情感需求量並發現四因子與三因子簡潔模型在量測不變性上表現較佳，提示成人核心情感需求可組織為高度相關之廣域領域。</p>
+          <div class="card-footer">
+            <span class="tag">基模治療</span><span class="tag">評估工具</span><span class="tag">人格障礙</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43244213/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📚</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>中國特定學習障礙篩檢量表之開發與驗證</h3>
+          <p class="journal-source">Assessment</p>
+          <p>針對2-6年級學生開發之CSLDSS量表顯示五因子結構、優異信效度，且能有效區別特定學習障礙及其亞型（讀寫障礙、計算障礙、書寫表達障礙）。</p>
+          <div class="card-footer">
+            <span class="tag">兒童青少年</span><span class="tag">評估工具</span><span class="tag">醫療諮商</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43244186/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍷</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>酒精使用障礙鑑別測試跨多元性別群體之量測不變性</h3>
+          <p class="journal-source">Assessment</p>
+          <p>在大學生樣本中，AUDIT二因子模型（飲用與問題）跨五種性別身份呈嚴格不變性，支持更具解釋性之跨群體比較。</p>
+          <div class="card-footer">
+            <span class="tag">成癮</span><span class="tag">評估工具</span><span class="tag">LGBTQ</span><span class="tag">多元文化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43242162/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>60項波士頓命名測試在原發性漸進性失語症、行為變異額顳葉失智及阿茲海默失智患者之錯誤類型分析</h3>
+          <p class="journal-source">Assessment</p>
+          <p>不同失智症候群之命名錯誤類型具區分性（例如語義變異型失語多迂迴說法與遺漏），錯誤分析可作為鑑別診斷之補充資訊。</p>
+          <div class="card-footer">
+            <span class="tag">老年心理</span><span class="tag">評估工具</span><span class="tag">神經心理學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43230482/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>開放科學實踐指南：臨床心理學與心理治療研究之食譜</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>本文提供臨床心理學與心理治療研究中實施開放科學之具體步驟，涵蓋研究規劃、資料收集、出版與研究團隊架構，以提升研究可信度。</p>
+          <div class="card-footer">
+            <span class="tag">研究方法</span><span class="tag">開放科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42944539/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>抑鬱反應相對性與認知行為治療中改變過程</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>抑鬱反應相對性自評量（PDR-S）具單因子結構，且較高相對性預測認知改變程序對認知改變之影響更強，支持其作為簡短評估工具之潛在價值。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">CBT</span><span class="tag">評估工具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42872586/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>黑人與白人美國人對抑鬱症傳統、替代與宗教治療模式參與意願之假設性 vignette 研究</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>研究發現症狀嚴重度越高越傾向傳統治療，嚴重度越低越傾向替代治療；種族無顯著差異，但較高宗教性與較高宗教治療意願相關。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">多元文化</span><span class="tag">醫療諮商</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42766824/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🛡️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>超越自殺預防之安全計畫：自我調節計畫之臨床實用性</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>提出自我調節計畫（SRP）作為安全計畫之適應，旨在指導跨多元臨床情境之即時技能使用，擴展「安全」概念至非自殺風險之行為。</p>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">壓力調適</span><span class="tag">臨床介入</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42753107/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👂</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>重想聲音：苦惱聲音意象強化認知行為治療之個案探索</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>IE-CBTv透過處理與聲音相關之心理意象及核心信念，於個案中展示降低聲音苦惱之潛力，提供臨床操作與治療師反思。</p>
+          <div class="card-footer">
+            <span class="tag">精神病</span><span class="tag">CBT</span><span class="tag">心理意象</span><span class="tag">評估工具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42747348/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤝</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>主動參與者在心理健康照護中的整合性觀點：概念圖譜方法</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>透過利害關係人概念圖譜，將主動參與整合為六個集群（調整、參與、主體性、網絡、自我決定、韌性），並提出焦點與座標兩維度之四象限架構。</p>
+          <div class="card-footer">
+            <span class="tag">壓力調適</span><span class="tag">醫療諮商</span><span class="tag">賦權</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42723357/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>與愛滋病感染者之醫院焦慮與抑鬱量表效度研究：西班牙語難觸及族群</h3>
+          <p class="journal-source">Journal of clinical psychology</p>
+          <p>在西班牙語愛滋病感染者中，HADS之雙因子模型（含一般困擾因子）擬合最佳，但分別測量焦慮與抑鬱之能力受質疑。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">焦慮症</span><span class="tag">評估工具</span><span class="tag">多元文化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42709965/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧘</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>心理與認知彈性量表結構與意義之釐清：社區與慢性疼痛樣本</h3>
+          <p class="journal-source">Assessment</p>
+          <p>七種彈性相關自評量可被六個較低階組成與全域因子特徵化，且彈性與非彈性似為單一雙極連續體而非獨立建構。</p>
+          <div class="card-footer">
+            <span class="tag">慢性疼痛</span><span class="tag">壓力調適</span><span class="tag">評估工具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41452212/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎖️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>軍人污名量表之心理測量分析</h3>
+          <p class="journal-source">Assessment</p>
+          <p>在國軍預備役樣本中，軍人污名量表之雙因子模型擬合可接受，但階級與教育程度之不變性測試顯示不同群體體驗存在差異。</p>
+          <div class="card-footer">
+            <span class="tag">評估工具</span><span class="tag">醫療諮商</span><span class="tag">多元文化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41449951/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍼</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>照護者回應風格於嬰幼兒發展狀態測量中之嵌入效度量表</h3>
+          <p class="journal-source">Assessment</p>
+          <p>開發三項嵌入效度量表（異常、負面、正面回應風格）以偵測照護者回應偏誤，發現母親教育程度影響回應模式。</p>
+          <div class="card-footer">
+            <span class="tag">兒童青少年</span><span class="tag">評估工具</span><span class="tag">親職教養</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41427465/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👦</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>兒童與青少年心理分析師自評量表之心理測量特性</h3>
+          <p class="journal-source">Assessment</p>
+          <p>CAPP-SRF之十七因子結構獲確認，信度可接受，且臨床轉介樣本於十七量表中十五項顯著高於社區樣本，支持其作為青少年DSM-5障礙篩檢工具。</p>
+          <div class="card-footer">
+            <span class="tag">兒童青少年</span><span class="tag">評估工具</span><span class="tag">憂鬱症</span><span class="tag">焦慮症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41403060/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>三個種族邊緣群體慢性疼痛者於求助態度量表之文化效度</h3>
+          <p class="journal-source">Assessment</p>
+          <p>求助態度量表於亞裔、黑人及拉丁裔慢性疼痛樣本中僅呈適切模型擬合，建議跨文化使用時應謹慎。</p>
+          <div class="card-footer">
+            <span class="tag">慢性疼痛</span><span class="tag">多元文化</span><span class="tag">評估工具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41363061/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>不適應基模量表之開發與驗證：評估與精神病理相關信念之綜合問卷</h3>
+          <p class="journal-source">Assessment</p>
+          <p>MSS包含27項基模，經Rasch分析顯示適切模型適合、無項目不適合且具性別、年齡、臨床群體之量測不變性，可作為臨床與研究評估工具。</p>
+          <div class="card-footer">
+            <span class="tag">基模治療</span><span class="tag">評估工具</span><span class="tag">人格障礙</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41319121/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧓</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>羅馬尼亞臨床與社區樣本中MODEMM之分類準確性：新的認知下降與失智評估工具</h3>
+          <p class="journal-source">Assessment</p>
+          <p>MODEMM整體版於區分失智、輕度認知障礙與正常老年記憶功能時顯示極高分類準確性（AUC=.91-.99），但子量表對輕度認知障礙之敏感度較低。</p>
+          <div class="card-footer">
+            <span class="tag">老年心理</span><span class="tag">評估工具</span><span class="tag">神經心理學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41319015/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏳️‍🌈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>PCL-5、PHQ-8與GAD-7於退伍軍人依性取向與性別身份之因子結構與不變性</h3>
+          <p class="journal-source">Assessment</p>
+          <p>三量表於退伍軍人依性取向與性別身份群組滿足因子不變性，惟PHQ-8與GAD-7需部分殘餘不變性，提示項目層級研究於性別多樣性群體應謹慎。</p>
+          <div class="card-footer">
+            <span class="tag">PTSD</span><span class="tag">憂鬱症</span><span class="tag">焦慮症</span><span class="tag">LGBTQ</span><span class="tag">評估工具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41292452/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧒</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>HiTOP維度於種族與族群之不變性與建構效度：ABCD研究</h3>
+          <p class="journal-source">Assessment</p>
+          <p>HiTOP五因子模型於非西班牙裔白人、西班牙裔及非西班牙裔黑人青少年間呈完全量測不變性，但區別效度證據不夠穩健。</p>
+          <div class="card-footer">
+            <span class="tag">兒童青少年</span><span class="tag">評估工具</span><span class="tag">多元文化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41287390/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🛒</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>虛擬超市測驗：布宜諾斯艾利斯成人規劃能力評估新工具</h3>
+          <p class="journal-source">Assessment</p>
+          <p>基於虛擬實境之虛擬超市測驗呈單一因子結構，具內在一致性與內容效度，並與既有規劃測驗呈同時效度關聯。</p>
+          <div class="card-footer">
+            <span class="tag">評估工具</span><span class="tag">神經心理學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41287387/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>腦網路中的冷熱執行功能：來自新評估工具之洞見</h3>
+          <p class="journal-source">Assessment</p>
+          <p>冷熱西蒙任務顯示情緒刺激影響抑制表現，且偏好刺激之熱西蒙效應與腦網路整合效率呈正相關，為評估熱執行功能提供新理論基礎。</p>
+          <div class="card-footer">
+            <span class="tag">評估工具</span><span class="tag">神經心理學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41257474/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">評估工具</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">18</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">創傷治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">CBT</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">PTSD</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">兒童青少年</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:27%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">焦慮症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">自殺防治</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">基模治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">成癮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">自閉症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">慢性疼痛</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">多元文化</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">老年心理</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">LGBTQ</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">醫療諮商</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">壓力調適</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">人格障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">精神病</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經心理學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">開放科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">親職教養</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">創傷治療</span><span class="keyword">PTSD</span><span class="keyword">CBT</span><span class="keyword">評估工具</span><span class="keyword">兒童青少年</span><span class="keyword">自殺防治</span><span class="keyword">基模治療</span><span class="keyword">成癮</span><span class="keyword">自閉症</span><span class="keyword">慢性疼痛</span><span class="keyword">多元文化</span><span class="keyword">老年心理</span><span class="keyword">LGBTQ</span><span class="keyword">醫療諮商</span><span class="keyword">壓力調適</span><span class="keyword">人格障礙</span><span class="keyword">精神病</span><span class="keyword">神經心理學</span><span class="keyword">開放科學</span><span class="keyword">親職教養</span></div></div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-super-vl-120b-a12b</span>
+    <span><a href="https://www.leepsyclinic.com/" target="_blank">🏥 李政洋身心診所首頁</a> &middot; <a href="https://github.com/u8901006/counseling-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
